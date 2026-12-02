@@ -10,6 +10,11 @@ from utils.misc.subscription import check
 
 @dp.message(CommandStart())
 async def bot_start(message: types.Message):
+    '''
+    Quyidagilar va o'rgatish uchun
+    :param message:
+    :return:
+    '''
     text = f"Quyidagi kanallarga a'zo bo'ling:\n"
     fullSubs = True
     for channel in CHANNELS:

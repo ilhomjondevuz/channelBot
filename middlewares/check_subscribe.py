@@ -9,6 +9,8 @@ class SubscribeMiddleware(BaseMiddleware):  # yaxshilab ko'rib chiqdik!
 
         # Message yoki CallbackQuery aniqlash
         if isinstance(event, Message):
+            if event.text in ['/start', '/help']:
+                return await handler(event, data)
             obj = event
             user_id = obj.from_user.id
         elif isinstance(event, CallbackQuery):
