@@ -4,7 +4,7 @@ import sys
 
 from loader import dp, bot
 import middlewares, filters, handlers
-from middlewares.check_subscribe import SubscribeMessageMiddleware
+from middlewares.check_subscribe import SubscribeMiddleware
 from utils.notify_admins import on_startup_notify
 from utils.set_bot_commands import set_default_commands
 
@@ -22,8 +22,7 @@ async def main() -> None:
     await dp.start_polling(bot)
 
 # Middleware ro'yxatdan o'tkazish
-# dp.message.middleware(SubscribeMessageMiddleware())       # messagelar uchun
-# dp.callback_query.middleware(SubscribeMessageMiddleware())
+dp.update.middleware(SubscribeMiddleware())
 
 
 if __name__ == "__main__":

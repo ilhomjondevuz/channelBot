@@ -4,7 +4,7 @@ from loader import bot
 from data.config import CHANNELS
 
 
-class SubscribeMessageMiddleware(BaseMiddleware):
+class SubscribeMiddleware(BaseMiddleware):  # yaxshilab ko'rib chiqdik!
     async def __call__(self, handler, event, data):
 
         # Message yoki CallbackQuery aniqlash
