@@ -1,4 +1,5 @@
 from aiogram import types
+from aiogram.filters import StateFilter
 from aiogram.fsm.state import State
 
 from .buildWikipedia import buildWikipedia
@@ -28,3 +29,8 @@ async def bot_echo(message: types.Message):
         f"To'liq ma'lumotni bu sahifadan o'qishingiz mumkin!\n"
         f"👉🏻 {answer['url']}"
     )
+
+@dp.callback_query(StateFilter("*"))
+async def bot_echo(query: types.CallbackQuery):
+    await query.message.edit_text("Xabar o'chirildi")
+    await query.answer()
