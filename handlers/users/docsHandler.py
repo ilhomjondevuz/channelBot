@@ -25,18 +25,23 @@ async def documentHandler(message: types.Message):
     binaryData = file.getvalue()
     await message.reply(f"RAM'ga yuklandi\n"
                         f"Filename: {message.document.file_name}\n"
-                        f"Size: {len(binaryData)}")
+                        f"Size: {len(binaryData)}\n"
+                        f"Content type: {message.content_type}")
 
 @dp.message(F.video)
 async def videoHandler(message: types.Message):
     BASE_DIR = Path(__file__).resolve().parents[2]
     os.makedirs(f"{BASE_DIR}/videos", exist_ok=True)
     await bot.download(message.video, destination=BASE_DIR/'videos')
-    await message.answer(f"Siz video yubordingiz\nMa'lumotlar: {message.video.file_name}")
+    await message.answer(f"Siz video yubordingiz\nMa'lumotlar: {message.video.file_name}\nContent type: {message.content_type}")
 
 @dp.message(F.photo)
 async def photoHandler(message: types.Message):
     BASE_DIR = Path(__file__).resolve().parents[2]
     os.makedirs(f"{BASE_DIR}/photos", exist_ok=True)
     await bot.download(message.photo[-1], destination=f"{BASE_DIR}/photos/{message.photo[-1].file_id}")
-    await message.reply(f"Rasm yubordingiz: {message.photo[-1].file_id}\n{message.photo[-1].file_size}")
+    await message.reply(f"Rasm yubordingiz: {message.photo[-1].file_id}\n{message.photo[-1].file_size}\nContent type: {message.content_type}")
+
+@dp.message(F.ANY)
+async def anyMessageHandler(message: types.Message):
+    await message.reply(f"Rasm yubordingiz: {message.text}\nContent type: {message.content_type}")
