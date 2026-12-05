@@ -1,6 +1,6 @@
 from . import help
 from . import start
-from . import newsPost
+from . import newPost
 from . import register
 from . import echo
 from . import checkSubcribe
