@@ -1,47 +1,92 @@
-import os
 from pathlib import Path
-from io import BytesIO
 
 from aiogram import F, types
 
 from loader import dp, bot
 
 
+# Loyiha asosiy papkasi
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+# Media papkalari
+MEDIA_DIR = BASE_DIR / "media"
+PHOTOS_DIR = MEDIA_DIR / "photos"
+VIDEOS_DIR = MEDIA_DIR / "videos"
+FILES_DIR = MEDIA_DIR / "files"
+
+# Papkalarni avtomatik yaratish
+for directory in (PHOTOS_DIR, VIDEOS_DIR, FILES_DIR):
+    directory.mkdir(parents=True, exist_ok=True)
+
+
+# TEXT
 @dp.message(F.text)
 async def messageHandler(message: types.Message):
-    await message.reply(f"Siz text yubordingiz")
+    await message.reply("Siz text yubordingiz")
 
+
+# DOCUMENT
 @dp.message(F.document)
 async def documentHandler(message: types.Message):
-    # file'ni papkada, ya'ni kompyuter xotirasiga yuklab olish
-    # BASE_DIR = Path(__file__).resolve().parent.parent.parent
-    # os.makedirs(f'{BASE_DIR}/files', exist_ok=True)
-    # doc = message.document
-    # await bot.download(doc, f"files/{doc.file_name}")
-    # await message.reply(f"Siz file yubordingiz\nFile id: {doc.file_id}")
-    # bytes'da operative xotiraga yuklash
-    file = BytesIO()
-    await bot.download(message.document, destination=file)
-    binaryData = file.getvalue()
-    await message.reply(f"RAM'ga yuklandi\n"
-                        f"Filename: {message.document.file_name}\n"
-                        f"Size: {len(binaryData)}\n"
-                        f"Content type: {message.content_type}")
+    doc = message.document
 
+    # Fayl nomini xavfsiz olish
+    filename = Path(doc.file_name or "document").name
+
+    # Bir xil nomli fayllar ustiga yozilmasligi uchun file_id qo‘shamiz
+    destination = FILES_DIR / f"{doc.file_id}_{filename}"
+
+    await bot.download(doc, destination=destination)
+
+    await message.reply(
+        f"Siz file yubordingiz!\n"
+        f"Filename: {filename}\n"
+        f"Size: {doc.file_size} bytes\n"
+        f"Content type: {message.content_type}\n"
+        f"Saqlangan joy: {destination}"
+    )
+
+
+# VIDEO
 @dp.message(F.video)
 async def videoHandler(message: types.Message):
-    # BASE_DIR = Path(__file__).resolve().parents[2]
-    # os.makedirs(f"{BASE_DIR}/videos", exist_ok=True)
-    # await bot.download(message.video, destination=BASE_DIR/'videos')
-    await message.answer(f"Siz video yubordingiz\nMa'lumotlar: {message.video.file_id}\nContent type: {message.content_type}")
+    video = message.video
 
+    filename = Path(video.file_name or "video.mp4").name
+    destination = VIDEOS_DIR / f"{video.file_id}_{filename}"
+
+    await bot.download(video, destination=destination)
+
+    await message.reply(
+        f"Siz video yubordingiz!\n"
+        f"File ID: {video.file_id}\n"
+        f"Size: {video.file_size} bytes\n"
+        f"Saqlangan joy: {destination}"
+    )
+
+
+# PHOTO
 @dp.message(F.photo)
 async def photoHandler(message: types.Message):
-    BASE_DIR = Path(__file__).resolve().parents[2]
-    os.makedirs(f"{BASE_DIR}/photos", exist_ok=True)
-    await bot.download(message.photo[-1], destination=f"{BASE_DIR}/photos/{message.photo[-1].file_id}")
-    await message.reply(f"Rasm yubordingiz: {message.photo[-1].file_id}\n{message.photo[-1].file_size}\nContent type: {message.content_type}")
+    photo = message.photo[-1]
 
+    filename = f"{photo.file_id}.jpg"
+    destination = PHOTOS_DIR / filename
+
+    await bot.download(photo, destination=destination)
+
+    await message.reply(
+        f"Siz rasm yubordingiz!\n"
+        f"File ID: {photo.file_id}\n"
+        f"Size: {photo.file_size} bytes\n"
+        f"Saqlangan joy: {destination}"
+    )
+
+
+# BOSHQA XABARLAR
 @dp.message(F.ANY)
 async def anyMessageHandler(message: types.Message):
-    await message.reply(f"ANY yubordingiz: {message.text}\nContent type: {message.content_type}")
+    await message.reply(
+        f"ANY yubordingiz!\n"
+        f"Content type: {message.content_type}"
+    )

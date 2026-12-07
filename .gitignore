@@ -136,3 +136,6 @@ dmypy.json
 .idea/
 .ruff_cache/
 .vscode/
+
+# media files
+media/
