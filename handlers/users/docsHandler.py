@@ -30,10 +30,10 @@ async def documentHandler(message: types.Message):
 
 @dp.message(F.video)
 async def videoHandler(message: types.Message):
-    BASE_DIR = Path(__file__).resolve().parents[2]
-    os.makedirs(f"{BASE_DIR}/videos", exist_ok=True)
-    await bot.download(message.video, destination=BASE_DIR/'videos')
-    await message.answer(f"Siz video yubordingiz\nMa'lumotlar: {message.video.file_name}\nContent type: {message.content_type}")
+    # BASE_DIR = Path(__file__).resolve().parents[2]
+    # os.makedirs(f"{BASE_DIR}/videos", exist_ok=True)
+    # await bot.download(message.video, destination=BASE_DIR/'videos')
+    await message.answer(f"Siz video yubordingiz\nMa'lumotlar: {message.video.file_id}\nContent type: {message.content_type}")
 
 @dp.message(F.photo)
 async def photoHandler(message: types.Message):
@@ -44,4 +44,4 @@ async def photoHandler(message: types.Message):
 
 @dp.message(F.ANY)
 async def anyMessageHandler(message: types.Message):
-    await message.reply(f"Rasm yubordingiz: {message.text}\nContent type: {message.content_type}")
+    await message.reply(f"ANY yubordingiz: {message.text}\nContent type: {message.content_type}")

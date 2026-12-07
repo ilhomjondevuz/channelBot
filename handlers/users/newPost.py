@@ -1,4 +1,4 @@
-from aiogram import F, types
+from aiogram import F
 from aiogram.filters import StateFilter, Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery
