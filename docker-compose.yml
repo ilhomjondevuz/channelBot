@@ -1,0 +1,25 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: channelbot
+
+    restart: unless-stopped
+    init: true
+
+    env_file:
+      - .env
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+    volumes:
+      # Yuklangan rasmlar, videolar va fayllar saqlanib qoladi
+      - bot_media:/app/media
+
+    stop_grace_period: 30s
+
+volumes:
+  bot_media:
